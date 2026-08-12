@@ -1,0 +1,58 @@
+[
+  {
+    "type": "github",
+    "title": "GitHub",
+    "subtitle": "ahadverse",
+    "link": "https://github.com/ahadverse",
+    "iconClass": "text-white bg-gray-900",
+    "icon": "FaGithub"
+  },
+  {
+    "type": "linkedin",
+    "title": "LinkedIn",
+    "subtitle": "ahad-hossain",
+    "link": "https://www.linkedin.com/in/ahad-hossain-b37492216/",
+    "iconClass": "text-white bg-blue-700",
+    "icon": "FaLinkedinIn"
+  },
+  {
+    "type": "facebook",
+    "title": "Facebook",
+    "subtitle": "aj.ahad.127",
+    "link": "https://www.facebook.com/aj.ahad.127",
+    "iconClass": "text-white bg-blue-600",
+    "icon": "FaFacebookF"
+  },
+  {
+    "type": "whatsapp",
+    "title": "WhatsApp",
+    "subtitle": "+880 1790 156861",
+    "link": "https://wa.me/8801790156861",
+    "iconClass": "text-white bg-green-500",
+    "icon": "FaWhatsapp"
+  },
+  {
+    "type": "skype",
+    "title": "Skype",
+    "subtitle": "Ahad Hossain",
+    "link": "https://join.skype.com/invite/wmUTlD4WXTgH",
+    "iconClass": "text-white bg-sky-500",
+    "icon": "FaSkype"
+  },
+  {
+    "type": "email",
+    "title": "Email",
+    "subtitle": "ahad.devops@gmail.com",
+    "link": "mailto:ahad.devops@gmail.com",
+    "iconClass": "text-white bg-red-500",
+    "icon": "MdMailOutline"
+  },
+  {
+    "type": "phone",
+    "title": "Phone",
+    "subtitle": "+88 01790 156861",
+    "link": "tel:+8801790156861",
+    "iconClass": "text-white bg-slate-700",
+    "icon": "MdPhone"
+  }
+]

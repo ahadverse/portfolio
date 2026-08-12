@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+:root {
+  --primary: #262956;
+  --foreground: #171717;
+  --background: #ffffff;
+  --background-secondary: #f9f9f9;
+  --text-primary: #262956;
+  --text-secondary: #666666;
+  --border: #e5e5e5;
+}
+
+.dark {
+  --primary: #262956;
+  --foreground: #ededed;
+  --background: #0a0a0a;
+  --background-secondary: #1a1a1a;
+  --text-primary: #ffffff;
+  --text-secondary: #cccccc;
+  --border: #333333;
+}
+
+@layer utilities {
+  .bg-primary {
+    background-color: var(--primary);
+  }
+  .text-primary {
+    color: var(--primary);
+  }
+  .bg-theme {
+    background-color: var(--background);
+  }
+  .bg-theme-secondary {
+    background-color: var(--background-secondary);
+  }
+  .bg-theme-primary {
+    background-color: var(--primary);
+  }
+  .text-theme-primary {
+    color: var(--text-primary);
+  }
+  .text-theme-secondary {
+    color: var(--text-secondary);
+  }
+  .border-theme {
+    border-color: var(--border);
+  }
+  .border-theme-primary {
+    border-color: var(--primary);
+  }
+  .border-theme-secondary {
+    border-color: var(--text-secondary);
+  }
+
+  /* Hover variants. Tailwind cannot generate `hover:` for these custom
+     utilities, so each one is declared explicitly. */
+  .hover\:bg-theme:hover {
+    background-color: var(--background);
+  }
+  .hover\:bg-theme-secondary:hover {
+    background-color: var(--background-secondary);
+  }
+  .hover\:bg-theme-primary:hover {
+    background-color: var(--primary);
+  }
+  .hover\:text-theme-primary:hover {
+    color: var(--text-primary);
+  }
+  .hover\:text-theme-secondary:hover {
+    color: var(--text-secondary);
+  }
+  .hover\:border-theme:hover {
+    border-color: var(--border);
+  }
+  .hover\:border-theme-primary:hover {
+    border-color: var(--primary);
+  }
+  .hover\:border-theme-secondary:hover {
+    border-color: var(--text-secondary);
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  /* color: #000; */
+}

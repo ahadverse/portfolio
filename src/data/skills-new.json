@@ -1,0 +1,166 @@
+[
+  {
+    "category": "Programming Languages",
+    "skills": [
+      {
+        "name": "JavaScript",
+        "desc": "Building dynamic, event-driven, and scalable web applications"
+      },
+      {
+        "name": "TypeScript",
+        "desc": "Writing type-safe, maintainable code across large front-end and back-end codebases"
+      }
+    ]
+  },
+  {
+    "category": "Frontend Development",
+    "skills": [
+      {
+        "name": "React",
+        "desc": "Component-based UI development with modern hooks and reusable component libraries"
+      },
+      {
+        "name": "Next.js",
+        "desc": "Server-side rendering, static generation, and performance-optimized React applications"
+      },
+      {
+        "name": "Redux",
+        "desc": "Predictable state management for complex, data-heavy interfaces"
+      },
+      {
+        "name": "Tailwind CSS",
+        "desc": "Utility-first styling with consistent design systems and responsive layouts"
+      },
+      {
+        "name": "Material UI / Ant Design",
+        "desc": "Component libraries for admin panels and dashboard-heavy applications"
+      }
+    ]
+  },
+  {
+    "category": "Backend Development",
+    "skills": [
+      {
+        "name": "Node.js",
+        "desc": "High-performance server-side applications with a non-blocking architecture"
+      },
+      {
+        "name": "Express.js",
+        "desc": "Lightweight and flexible RESTful API development"
+      },
+      {
+        "name": "REST APIs",
+        "desc": "Designing secure, well-documented endpoints for web and mobile clients"
+      }
+    ]
+  },
+  {
+    "category": "Databases & ORMs",
+    "skills": [
+      {
+        "name": "MongoDB",
+        "desc": "Document modelling for product catalogues, orders, and content systems"
+      },
+      {
+        "name": "Mongoose",
+        "desc": "Schema design, validation, and query optimization on MongoDB"
+      },
+      {
+        "name": "PostgreSQL / MySQL",
+        "desc": "Relational modelling, indexing, and query tuning for transactional data"
+      },
+      {
+        "name": "Prisma",
+        "desc": "Type-safe database access and migrations across relational databases"
+      },
+      {
+        "name": "TypeORM",
+        "desc": "Entity modelling, relations, and migrations for TypeScript backends"
+      },
+      {
+        "name": "Redis",
+        "desc": "Caching, session storage, and queue-backed background processing"
+      }
+    ]
+  },
+  {
+    "category": "Authentication & Security",
+    "skills": [
+      {
+        "name": "NextAuth",
+        "desc": "Session and provider-based authentication for Next.js applications"
+      },
+      {
+        "name": "Firebase Auth",
+        "desc": "Managed authentication with social and email/password providers"
+      },
+      {
+        "name": "JWT & Role-Based Access",
+        "desc": "Token-based auth with granular permissions across admin and user roles"
+      }
+    ]
+  },
+  {
+    "category": "Deployment & Cloud",
+    "skills": [
+      {
+        "name": "Vercel",
+        "desc": "Production deployment and preview environments for Next.js applications"
+      },
+      {
+        "name": "AWS",
+        "desc": "EC2 and S3 for compute and object storage in production workloads"
+      },
+      {
+        "name": "DigitalOcean",
+        "desc": "Provisioning and maintaining Linux servers for self-hosted applications"
+      },
+      {
+        "name": "Docker & CI/CD",
+        "desc": "Containerized builds and automated deployment pipelines"
+      },
+      {
+        "name": "Nginx",
+        "desc": "Reverse proxying, SSL termination, and static asset serving"
+      }
+    ]
+  },
+  {
+    "category": "Media & Integrations",
+    "skills": [
+      {
+        "name": "Cloudinary",
+        "desc": "Image and video hosting with on-the-fly transformation and optimization"
+      },
+      {
+        "name": "ImageKit",
+        "desc": "Real-time image optimization and CDN delivery"
+      },
+      {
+        "name": "AWS S3",
+        "desc": "Object storage for media and file uploads with signed URL access"
+      },
+      {
+        "name": "Third-Party APIs",
+        "desc": "Distributor, payment, and CRM integrations with data synchronization"
+      }
+    ]
+  },
+  {
+    "category": "Version Control & Collaboration",
+    "skills": [
+      {
+        "name": "Git & GitHub",
+        "desc": "Branching workflows, pull request reviews, and release management"
+      },
+      {
+        "name": "Postman",
+        "desc": "API design, testing, and documentation across development teams"
+      },
+      {
+        "name": "Jira",
+        "desc": "Agile sprint planning, issue tracking, and cross-functional coordination"
+      }
+    ]
+  }
+]

@@ -1,0 +1,53 @@
+[
+  {
+    "institution": "Sirajganj Polytechnic Institute",
+    "institutionUrl": "",
+    "degree": "Diploma in Engineering",
+    "fieldOfStudy": "Computer Science & Technology",
+    "duration": "2019 - 2022",
+    "avatar": "",
+    "description": "<p>Completed a <strong>Diploma in Computer Science &amp; Technology</strong>, building the technical foundation I now apply to full-stack development.</p><ul><li>Studied core programming with <strong>C, C++, and Java</strong>, along with object-oriented design principles.</li><li>Covered <strong>data structures and algorithms</strong> and their application to real problem solving.</li><li>Learned <strong>database design and SQL</strong>, including relational modelling and query optimisation.</li><li>Gained practical grounding in computer networks, operating systems, and the software development life cycle.</li><li>Completed hands-on lab work and project assignments across web and desktop application development.</li></ul>",
+    "skills": [
+      "Programming",
+      "Data Structures",
+      "Algorithms",
+      "Database Design",
+      "SQL",
+      "Networking",
+      "Operating Systems",
+      "Software Development Life Cycle (SDLC)"
+    ]
+  },
+  {
+    "institution": "Sirajganj Government College",
+    "institutionUrl": "",
+    "degree": "Higher Secondary Certificate",
+    "fieldOfStudy": "HSC, Science",
+    "duration": "2016 - 2018",
+    "avatar": "",
+    "description": "<p>Completed the <strong>Higher Secondary Certificate</strong> in the science group.</p><ul><li>Studied <strong>mathematics, physics, chemistry, and biology</strong>.</li><li>Carried out laboratory practicals and developed analytical problem-solving skills.</li></ul>",
+    "skills": [
+      "Mathematics",
+      "Physics",
+      "Chemistry",
+      "Scientific Analysis"
+    ]
+  },
+  {
+    "institution": "Programming Hero",
+    "institutionUrl": "https://www.programming-hero.com/",
+    "degree": "Certification",
+    "fieldOfStudy": "Complete Web Development Course (Batch 3)",
+    "duration": "Batch 3",
+    "avatar": "",
+    "description": "<p>Completed an intensive, project-based <strong>full-stack web development</strong> programme.</p><ul><li>Built multiple production-style applications with the <strong>MERN stack</strong>.</li><li>Covered <strong>React</strong>, <strong>Node.js</strong>, <strong>Express.js</strong>, and <strong>MongoDB</strong> end to end.</li><li>Practised authentication, REST API design, and deployment workflows.</li></ul>",
+    "skills": [
+      "React",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "MERN Stack",
+      "REST APIs"
+    ]
+  }
+]

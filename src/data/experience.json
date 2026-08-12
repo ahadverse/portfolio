@@ -1,0 +1,69 @@
+[
+  {
+    "title": "Web Developer",
+    "company": "DevelopersTroop",
+    "companyUrl": "",
+    "type": "Full-time",
+    "duration": "Jan 2025 - Jul 2026 · 1 yr 7 mos",
+    "location": "Seattle, US · Remote",
+    "companyAvatar": "/images/experiences/developerstroop.webp",
+    "description": "<p>Delivered full-stack engineering across production eCommerce and multi-tenant marketplace platforms serving distributed vendor networks.</p><ul><li>Owned <strong>backend architecture</strong>, administrative tooling, and release processes across multiple production applications.</li><li>Partnered with cross-functional teams to translate business requirements into scalable, maintainable services.</li><li>Engineered multi-vendor and affiliate commerce modules covering catalogue, order, and commission workflows.</li><li>Integrated third-party distributor APIs to automate product and order synchronisation, removing manual data handling.</li></ul>",
+    "skills": [
+      "TypeScript",
+      "Next.js",
+      "React",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "PostgreSQL",
+      "Prisma",
+      "Redis",
+      "AWS",
+      "Docker",
+      "CI/CD"
+    ]
+  },
+  {
+    "title": "Web Developer",
+    "company": "DIS Private LTD",
+    "companyUrl": "",
+    "type": "Full-time",
+    "duration": "Jan 2022 - Dec 2024 · 3 yrs",
+    "location": "Sirajganj, Bangladesh",
+    "companyAvatar": "",
+    "description": "<p>Led end-to-end delivery of client web applications, from requirement analysis and architecture through to production deployment and ongoing support.</p><ul><li>Architected and shipped <strong>full-stack eCommerce platforms</strong> from initial concept to launch.</li><li>Implemented secure authentication flows, third-party API integrations, and cloud storage pipelines.</li><li>Owned production environments, release management, and post-launch maintenance.</li><li>Managed continuous deployment through <strong>Vercel</strong> and optimised media delivery via <strong>Cloudinary</strong>.</li><li>Improved application performance through lazy loading, code splitting, and render optimisation.</li></ul>",
+    "skills": [
+      "React",
+      "Next.js",
+      "JavaScript",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Mongoose",
+      "MySQL",
+      "Tailwind CSS",
+      "Firebase",
+      "Vercel",
+      "Cloudinary"
+    ]
+  },
+  {
+    "title": "Junior Web Developer",
+    "company": "eRevolute",
+    "companyUrl": "",
+    "type": "Full-time",
+    "duration": "Feb 2021 - Dec 2021 · 11 mos",
+    "location": "Dhaka, Bangladesh",
+    "companyAvatar": "",
+    "description": "<p>Contributed to front-end and back-end feature delivery alongside senior engineers while establishing production engineering fundamentals.</p><ul><li>Implemented client-facing features across the stack under senior technical guidance.</li><li>Developed <strong>reusable React components</strong> and custom API hooks that reduced duplication across the codebase.</li><li>Built responsive interfaces with <strong>React</strong> and <strong>Tailwind CSS</strong> to a consistent design standard.</li><li>Diagnosed and resolved defects, improving UI consistency and page load performance.</li></ul>",
+    "skills": [
+      "React",
+      "JavaScript",
+      "Tailwind CSS",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Git"
+    ]
+  }
+]
