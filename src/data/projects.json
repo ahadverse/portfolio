@@ -2,7 +2,7 @@
   {
     "id": 13,
     "title": "Fatexia - Affiliate CPA Network & Tracking Platform",
-    "startDate": "2026",
+    "startDate": "Jun 2026",
     "endDate": "Present",
     "associatedWith": "",
     "associatedImage": "",
@@ -30,8 +30,8 @@
   {
     "id": 14,
     "title": "BiyeKoraLagbe - International Matrimony Platform",
-    "startDate": "2026",
-    "endDate": "Present",
+    "startDate": "Apr 2026",
+    "endDate": "May 2026",
     "associatedWith": "",
     "associatedImage": "",
     "liveLink": "https://biyekoralagbe.com/",
@@ -57,8 +57,8 @@
   {
     "id": 15,
     "title": "StoreTunnel - Multi-Tenant E-commerce SaaS",
-    "startDate": "2026",
-    "endDate": "Present",
+    "startDate": "Jan 2026",
+    "endDate": "Mar 2026",
     "associatedWith": "",
     "associatedImage": "",
     "liveLink": "https://storetunnel.com.bd/",
@@ -296,7 +296,7 @@
 
   {
     "id": 6,
-    "title": "Dnilam - Software Company Website",
+    "title": "Dnilam - Multi-Vendor E-commerce Marketplace",
     "startDate": "2023",
     "endDate": "2024",
     "associatedWith": "DIS Private LTD",
@@ -306,7 +306,7 @@
     "demoVideoLink": "",
     "projectAvatar": "/images/projects/dnilam.png",
     "fullPageScreenshot": "/images/projects/dnilam-fullpage.png",
-    "description": "<p>Company website presenting service offerings, portfolio work, and enquiry handling.</p><ul><li>Developed a responsive front-end with reusable section components.</li><li>Built a content structure that non-technical staff could update.</li><li>Handled deployment and production maintenance.</li></ul>",
+    "description": "<p>A Bangla-first online marketplace built for the Bangladeshi market, pairing an agriculture and aquaculture supply catalogue with everyday fashion, cosmetics, and electronics under one multi-vendor storefront.</p><ul><li>Built the <strong>multi-vendor marketplace</strong> with a <em>Become a Seller</em> onboarding flow, letting independent merchants list and manage their own catalogue within a shared storefront.</li><li>Developed a <strong>Bangla-first category system</strong> spanning fish feed, fish medicine, aquarium and aquaculture equipment, agriculture supplies, t-shirts, wall canvas, and general merchandise, behind a Bangla and English language toggle.</li><li>Implemented the <strong>discount and offers engine</strong> — per-product percentage badges, original versus sale price comparison, and a rotating <em>সেরা অফার</em> best-offers carousel.</li><li>Built a <strong>personalised recommendation rail</strong> over a paginated multi-page catalogue, alongside search, category browsing, cart, and <strong>wishlist</strong> flows.</li><li>Integrated Bangladeshi payment rails including <strong>bKash, Nagad, and cash on delivery</strong>, plus a member discount tier for registered buyers.</li><li>Delivered the trust and conversion layer covering on-time delivery guarantees, 24/7 support, and promotional hero and banner campaign slots.</li><li>Built the surrounding content surfaces — About, Mission &amp; Vision, Career, Management, photo and video gallery, and blog — and handled deployment and production maintenance.</li></ul>",
     "skills": [
       "React",
       "Next.js",
