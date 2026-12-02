@@ -9,6 +9,7 @@ import { TbWorld, TbArrowLeft } from "react-icons/tb";
 import { FaGithub } from "react-icons/fa";
 import VideoModal from "@/components/modals/VideoModal";
 import ScrollPreview from "@/components/shared/ScrollPreview";
+import ProjectIcon from "@/components/shared/ProjectIcon";
 
 const ProjectDetailPage = () => {
   const { id } = useParams();
@@ -76,7 +77,12 @@ const ProjectDetailPage = () => {
             />
           )} */}
           <div className='flex flex-col md:flex-row md:items-center justify-between gap-6'>
-            <div className='flex items-center gap-5'>
+            <div className='flex items-center gap-4'>
+              <ProjectIcon
+                src={project.projectIcon}
+                title={project.title}
+                size={44}
+              />
               <div>
                 <h1 className='text-xl font-bold text-theme-primary'>
                   {project.title}

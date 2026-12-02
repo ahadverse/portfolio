@@ -54,6 +54,7 @@ const ExperienceSection: React.FC = () => {
   return (
     <div
       id='experience'
+      data-reveal
       className='bg-theme mt-7 scroll-mt-20 border border-theme rounded-lg shadow-sm p-4 md:p-6'
     >
       <h2 className='text-lg md:text-xl font-semibold text-theme-primary mb-4'>
@@ -82,7 +83,7 @@ const ExperienceSection: React.FC = () => {
           const hiddenSkillCount = job.skills.length - displayedSkills.length;
 
           return (
-            <div key={job.id} className='flex py-4 group'>
+            <div key={job.id} data-reveal className='flex py-4 group'>
               {/* Responsive Avatar: Slightly smaller on mobile */}
               <div className='flex-shrink-0 mr-3 md:mr-4 mt-1'>
                 <Avatar
@@ -113,7 +114,7 @@ const ExperienceSection: React.FC = () => {
                 <p className='text-[13px] md:text-sm text-theme-secondary mt-0.5'>
                   {job.companyUrl ? (
                     <Link
-                      className='hover:underline hover:text-blue-600 text-theme-secondary font-medium'
+                      className='hover:underline hover:text-primary text-theme-secondary font-medium'
                       href={job?.companyUrl!}
                       target='_blank'
                     >
@@ -151,7 +152,7 @@ const ExperienceSection: React.FC = () => {
                     {needsDescriptionToggle && (
                       <button
                         onClick={() => toggleDescription(job.id)}
-                        className=' hover:text-blue-600 text-theme-secondary cursor-pointer hover:underline inline-block'
+                        className=' hover:text-primary text-theme-secondary cursor-pointer hover:underline inline-block'
                       >
                         {isDescriptionExpanded ? "...less" : "...more"}
                       </button>

@@ -1,19 +1,14 @@
 "use client";
 
 import * as React from "react";
-import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
-import Modal from "@mui/material/Modal";
 import Chip from "@mui/material/Chip";
 import Stack from "@mui/material/Stack";
 import { IconButton } from "@mui/material";
 import { RxCross2 } from "react-icons/rx";
+import AnimatedModal from "./AnimatedModal";
 
 const style = {
-  position: "absolute",
-  top: "50%",
-  left: "50%",
-  transform: "translate(-50%, -50%)",
   bgcolor: "var(--background)",
   boxShadow: 24,
   p: 5,
@@ -46,37 +41,35 @@ export default function SkillsModal({
         {buttonText}
       </span>
 
-      <Modal open={open} onClose={() => setOpen(false)}>
-        <Box sx={style}>
-          <IconButton
-            onClick={handleClose}
-            size='small'
-            sx={{
-              position: "absolute",
-              top: 8,
-              right: 8,
-            }}
-          >
-            <RxCross2 />
-          </IconButton>
-          <Typography variant='h6' mb={2}>
-            {title}
-          </Typography>
+      <AnimatedModal open={open} onClose={() => setOpen(false)} sx={style}>
+        <IconButton
+          onClick={handleClose}
+          size='small'
+          sx={{
+            position: "absolute",
+            top: 8,
+            right: 8,
+          }}
+        >
+          <RxCross2 />
+        </IconButton>
+        <Typography variant='h6' mb={2}>
+          {title}
+        </Typography>
 
-          {/* Skills List */}
-          <Stack direction='row' spacing={1} useFlexGap flexWrap='wrap'>
-            {data?.map((skill) => (
-              <Chip
-                key={skill}
-                label={skill}
-                variant='outlined'
-                color='primary'
-                size='small'
-              />
-            ))}
-          </Stack>
-        </Box>
-      </Modal>
+        {/* Skills List */}
+        <Stack direction='row' spacing={1} useFlexGap flexWrap='wrap'>
+          {data?.map((skill) => (
+            <Chip
+              key={skill}
+              label={skill}
+              variant='outlined'
+              color='primary'
+              size='small'
+            />
+          ))}
+        </Stack>
+      </AnimatedModal>
     </div>
   );
 }

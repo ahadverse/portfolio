@@ -5,6 +5,7 @@ import Link from "next/link";
 import React, { useState } from "react";
 import { BiDownArrowAlt, BiLoaderAlt } from "react-icons/bi";
 import { IoIosSend } from "react-icons/io";
+import BannerGlobes from "./BannerGlobes";
 
 // --- Profile Data Interface ---
 interface ProfileData {
@@ -28,6 +29,33 @@ interface ProfileData {
 interface BannerProps {
   data: ProfileData;
 }
+
+/**
+ * Small logo for a company / school. Shows the image when there is one;
+ * otherwise a clear badge with the initials ("Sirajganj Polytechnic
+ * Institute" -> "SP") on the primary colour, instead of a faint letter.
+ */
+const LogoBadge = ({ src, name }: { src?: string; name?: string }) => {
+  if (src) {
+    // eslint-disable-next-line @next/next/no-img-element
+    return <img className='h-6 w-6 shrink-0 object-contain' src={src} alt={name} />;
+  }
+  const initials = (name ?? "")
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((word) => word[0])
+    .join("")
+    .toUpperCase();
+  return (
+    <div
+      aria-hidden='true'
+      className='bg-theme-primary flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[9px] font-bold tracking-tight text-white'
+    >
+      {initials}
+    </div>
+  );
+};
 
 const Banner: React.FC<BannerProps> = ({ data }) => {
   const [isDownloading, setIsDownloading] = useState(false);
@@ -65,18 +93,20 @@ const Banner: React.FC<BannerProps> = ({ data }) => {
   return (
     <div
       id='home'
+      data-reveal
       className='bg-theme scroll-mt-20 border border-theme rounded-lg shadow-sm'
     >
       {/* --- Banner Background Section --- */}
       <div
         className={`
-          h-32 md:h-40 lg:h-48 rounded-t-lg relative
+          h-32 md:h-40 lg:h-48 rounded-t-lg relative overflow-hidden
           bg-no-repeat bg-center bg-black
           /* Mobile: contain | Desktop (md+): cover */
           bg-cover
         `}
         style={dynamicBg}
       >
+        <BannerGlobes />
         {/* <div className='absolute top-2 right-2 p-1 bg-black/50 rounded-full cursor-pointer'></div> */}
       </div>
 
@@ -127,21 +157,11 @@ const Banner: React.FC<BannerProps> = ({ data }) => {
           <div className='hidden sm:block'>
             {/* Current Job */}
             <div className='flex items-center gap-1 text-sm text-theme-secondary pt-1'>
-              {data?.currentJobImageUrl ? (
-                <img
-                  className='w-5 h-5 object-contain'
-                  src={data.currentJobImageUrl}
-                  alt={data.currentJob}
-                />
-              ) : (
-                <div className='w-5 h-5 rounded-full bg-theme-secondary text-theme-primary flex items-center justify-center text-[10px] font-semibold'>
-                  {data?.currentJob?.charAt(0)?.toUpperCase()}
-                </div>
-              )}
+              <LogoBadge src={data?.currentJobImageUrl} name={data?.currentJob} />
 
               {data.currentJobUrl ? (
                 <Link
-                  className='hover:underline hover:text-blue-600 text-theme-primary font-medium'
+                  className='hover:underline hover:text-primary text-theme-primary font-medium'
                   href={data.currentJobUrl}
                   target='_blank'
                 >
@@ -157,20 +177,10 @@ const Banner: React.FC<BannerProps> = ({ data }) => {
             {/* Current Education */}
             {data.currentEducation && (
               <div className='flex items-center gap-1 mt-2 text-sm text-theme-secondary'>
-                {data?.currentEducationImageUrl ? (
-                  <img
-                    className='w-5 h-5 object-contain'
-                    src={data.currentEducationImageUrl}
-                    alt={data.currentEducation}
-                  />
-                ) : (
-                  <div className='w-5 h-5 rounded-full bg-theme-secondary text-theme-primary flex items-center justify-center text-[10px] font-semibold'>
-                    {data?.currentEducation?.charAt(0)?.toUpperCase()}
-                  </div>
-                )}
+                <LogoBadge src={data?.currentEducationImageUrl} name={data?.currentEducation} />
                 {data.currentEductionUrl ? (
                   <Link
-                    className='hover:underline hover:text-blue-600 text-theme-primary font-medium'
+                    className='hover:underline hover:text-primary text-theme-primary font-medium'
                     href={data.currentEductionUrl}
                     target='_blank'
                   >
@@ -189,21 +199,11 @@ const Banner: React.FC<BannerProps> = ({ data }) => {
         {/* Mobile View Education */}
         <div className='text-xs text-theme-secondary mt-2 sm:hidden'>
           <div className='flex items-center gap-1 text-sm text-theme-secondary pt-1'>
-            {data?.currentJobImageUrl ? (
-              <img
-                className='w-5 h-5 object-contain'
-                src={data.currentJobImageUrl}
-                alt={data.currentJob}
-              />
-            ) : (
-              <div className='w-5 h-5 rounded-full bg-theme-secondary text-theme-primary flex items-center justify-center text-[10px] font-semibold'>
-                {data?.currentJob?.charAt(0)?.toUpperCase()}
-              </div>
-            )}
+            <LogoBadge src={data?.currentJobImageUrl} name={data?.currentJob} />
 
             {data.currentJobUrl ? (
               <Link
-                className='hover:underline text-blue-600 font-medium'
+                className='hover:underline text-primary font-medium'
                 href={data.currentJobUrl}
                 target='_blank'
               >
@@ -217,20 +217,10 @@ const Banner: React.FC<BannerProps> = ({ data }) => {
           {/* Current Education */}
           {data.currentEducation && (
             <div className='flex items-center gap-1 mt-2 text-sm text-theme-secondary'>
-              {data?.currentEducationImageUrl ? (
-                <img
-                  className='w-5 h-5 object-contain'
-                  src={data.currentEducationImageUrl}
-                  alt={data.currentEducation}
-                />
-              ) : (
-                <div className='w-5 h-5 rounded-full bg-theme-secondary text-theme-primary flex items-center justify-center text-[10px] font-semibold'>
-                  {data?.currentEducation?.charAt(0)?.toUpperCase()}
-                </div>
-              )}
+              <LogoBadge src={data?.currentEducationImageUrl} name={data?.currentEducation} />
               {data.currentEductionUrl ? (
                 <Link
-                  className='hover:underline text-blue-600 font-medium'
+                  className='hover:underline text-primary font-medium'
                   href={data.currentEductionUrl}
                   target='_blank'
                 >
@@ -255,7 +245,7 @@ const Banner: React.FC<BannerProps> = ({ data }) => {
             className={`mt-5 font-semibold text-sm flex items-center gap-2 px-4 py-1.5 rounded-full border transition-all duration-300 ${
               isDownloading
                 ? "bg-theme-secondary text-theme-secondary border-theme cursor-wait"
-                : "border-theme-primary text-theme-primary dark:text-white hover:bg-[#262956] hover:text-white cursor-pointer"
+                : "border-theme-primary text-theme-primary dark:text-white hover:bg-theme-primary hover:text-white cursor-pointer"
             }`}
           >
             {isDownloading ? (

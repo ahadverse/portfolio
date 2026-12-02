@@ -1,13 +1,13 @@
 "use client";
 
 import * as React from "react";
-import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
-import Modal from "@mui/material/Modal";
 import { IconButton } from "@mui/material";
 import { RxCross2 } from "react-icons/rx";
 import data from "../../data/skills-new.json";
 import { IoMdArrowRoundForward } from "react-icons/io";
+import SkillItem from "@/components/shared/SkillItem";
+import AnimatedModal from "./AnimatedModal";
 
 // --- Updated Types to match your nested JSON ---
 interface Skill {
@@ -21,10 +21,6 @@ interface SkillCategory {
 }
 
 const style = {
-  position: "absolute" as "absolute",
-  top: "50%",
-  left: "50%",
-  transform: "translate(-50%, -50%)",
   bgcolor: "var(--background)",
   boxShadow: 24,
   p: 4,
@@ -54,19 +50,9 @@ export default function AllSkillsModal({ title }: SkillsModalProps) {
           {cat.category}
         </h3>
 
-        <ul className='space-y-3 ml-5'>
-          {/* Nested Map: This was causing your error */}
+        <ul className='space-y-3'>
           {cat.skills?.map((item, i) => (
-            <li
-              key={i}
-              className='list-disc list-outside text-sm text-theme-primary leading-relaxed'
-            >
-              <span className='font-semibold text-theme-primary'>
-                {item.name}
-              </span>
-              <span className='mx-2 text-theme-secondary'>—</span>
-              <span className='text-theme-secondary'>{item.desc}</span>
-            </li>
+            <SkillItem key={i} name={item.name} desc={item.desc} />
           ))}
         </ul>
       </div>
@@ -82,27 +68,25 @@ export default function AllSkillsModal({ title }: SkillsModalProps) {
         <IoMdArrowRoundForward />
       </div>
 
-      <Modal open={open} onClose={handleClose}>
-        <Box sx={style}>
-          <div className='flex justify-between items-center sticky top-0 bg-theme/95 backdrop-blur-sm pb-4 mb-2 z-10 border-b border-theme'>
-            <Typography variant='h6' className='font-bold text-theme-primary'>
-              {title}s
-            </Typography>
-            <IconButton onClick={handleClose} size='small'>
-              <RxCross2 />
-            </IconButton>
-          </div>
+      <AnimatedModal open={open} onClose={handleClose} sx={style}>
+        <div className='flex justify-between items-center sticky top-0 bg-theme/95 backdrop-blur-sm pb-4 mb-2 z-10 border-b border-theme'>
+          <Typography variant='h6' className='font-bold text-theme-primary'>
+            {title}s
+          </Typography>
+          <IconButton onClick={handleClose} size='small'>
+            <RxCross2 />
+          </IconButton>
+        </div>
 
-          {/* Scrollable Container */}
-          <div className='max-h-[70vh] overflow-y-auto pr-2'>
-            <div className='divide-y divide-theme/20'>
-              {skillCategories.map((category, index) =>
-                renderCategory(category, index)
-              )}
-            </div>
+        {/* Scrollable Container */}
+        <div className='max-h-[70vh] overflow-y-auto pr-2'>
+          <div className='divide-y divide-theme/20'>
+            {skillCategories.map((category, index) =>
+              renderCategory(category, index)
+            )}
           </div>
-        </Box>
-      </Modal>
+        </div>
+      </AnimatedModal>
     </>
   );
 }

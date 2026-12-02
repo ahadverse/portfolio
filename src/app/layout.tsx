@@ -4,6 +4,9 @@ import "./globals.css";
 import Header from "@/components/shared/Header/Header";
 import ThemeRegistry from "@/components/shared/Theme/ThemeRegistry";
 import ScrollButton from "@/components/shared/ScrollButton";
+import BackgroundEffects from "@/components/shared/BackgroundEffects";
+import ScrollReveal from "@/components/shared/ScrollReveal";
+import Footer from "@/components/shared/Footer/Footer";
 import { Bounce, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
@@ -87,8 +90,11 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <ThemeRegistry>
+          <BackgroundEffects />
           <Header />
           {children}
+          <Footer />
+          <ScrollReveal />
           <ScrollButton />
           <ToastContainer
             position='bottom-right'

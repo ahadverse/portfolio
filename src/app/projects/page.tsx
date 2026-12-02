@@ -2,7 +2,7 @@ import ProjectDetailsPage from "@/components/projectsPage";
 
 const ProjectsPage = () => {
   return (
-    <div className='bg-theme'>
+    <div>
       <ProjectDetailsPage />
     </div>
   );

@@ -1,21 +1,16 @@
 "use client";
 
 import * as React from "react";
-import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
-import Modal from "@mui/material/Modal";
 import Stack from "@mui/material/Stack";
 import { IconButton } from "@mui/material";
 import { RxCross2 } from "react-icons/rx";
 import YoutubePlayer from "../ui/videoplayers/YoutubePlayer";
 import GDrivePlayer from "../ui/videoplayers/DrivePlayer";
 import { FaRegEye } from "react-icons/fa";
+import AnimatedModal from "./AnimatedModal";
 
 const style = {
-  position: "absolute",
-  top: "50%",
-  left: "50%",
-  transform: "translate(-50%, -50%)",
   bgcolor: "var(--background)",
   boxShadow: 24,
   p: 5,
@@ -44,26 +39,24 @@ export default function VideoModal({ source, videoLink }: SkillsModalProps) {
         <FaRegEye />
         <p className=' pt-0.3'>{isPdf ? "View PDF" : "View Demo"}</p>
       </button>
-      <Modal open={open} onClose={() => setOpen(false)}>
-        <Box sx={style}>
-          <IconButton
-            onClick={handleClose}
-            size='small'
-            sx={{
-              position: "absolute",
-              top: 8,
-              right: 8,
-            }}
-          >
-            <RxCross2 />
-          </IconButton>
-          {source === "youtube" ? (
-            <YoutubePlayer url={videoLink} />
-          ) : (
-            <GDrivePlayer link={videoLink} variant={isPdf ? "pdf" : "video"} />
-          )}
-        </Box>
-      </Modal>
+      <AnimatedModal open={open} onClose={() => setOpen(false)} sx={style}>
+        <IconButton
+          onClick={handleClose}
+          size='small'
+          sx={{
+            position: "absolute",
+            top: 8,
+            right: 8,
+          }}
+        >
+          <RxCross2 />
+        </IconButton>
+        {source === "youtube" ? (
+          <YoutubePlayer url={videoLink} />
+        ) : (
+          <GDrivePlayer link={videoLink} variant={isPdf ? "pdf" : "video"} />
+        )}
+      </AnimatedModal>
     </div>
   );
 }

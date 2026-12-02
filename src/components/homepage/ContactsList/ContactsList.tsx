@@ -54,7 +54,7 @@ const ContactMethodsList: React.FC<ContactMethodsListProps> = () => {
         {...(isDirectHandler
           ? {}
           : { target: "_blank", rel: "noopener noreferrer" })}
-        className='hover:text-blue-600 text-theme-primary hover:underline break-all'
+        className='hover:text-primary text-theme-primary hover:underline break-all'
       >
         {contact.subtitle}
       </a>
@@ -62,9 +62,12 @@ const ContactMethodsList: React.FC<ContactMethodsListProps> = () => {
   };
 
   return (
-    <div className=' mx-auto bg-theme rounded-xl shadow-sm overflow-hidden border border-theme'>
+    <div
+      data-reveal
+      className=' mx-auto bg-theme rounded-xl shadow-sm overflow-hidden border border-theme'
+    >
       <div className='p-5 flex items-center border-b border-theme'>
-        <div className='w-1 h-8 bg-[#262956] mr-4 rounded-full hidden sm:block'></div>
+        <div className='w-1 h-8 bg-theme-primary mr-4 rounded-full hidden sm:block'></div>
         <h2 className='text-xl font-semibold text-theme-primary'>
           Social Links
         </h2>

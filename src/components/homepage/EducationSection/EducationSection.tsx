@@ -59,7 +59,10 @@ const EducationSection: React.FC = () => {
   };
 
   return (
-    <div className='bg-theme mt-7 border border-theme rounded-lg shadow-sm p-6'>
+    <div
+      data-reveal
+      className='bg-theme mt-7 border border-theme rounded-lg shadow-sm p-6'
+    >
       <h2 className='text-xl font-semibold text-theme-primary mb-4'>
         Education
       </h2>
@@ -76,6 +79,7 @@ const EducationSection: React.FC = () => {
           return (
             <div
               key={index}
+              data-reveal
               className={`flex py-4 ${index === 0 ? "pt-0" : ""}`}
             >
               <div className='flex-shrink-0  mr-3 mt-1'>
@@ -104,7 +108,7 @@ const EducationSection: React.FC = () => {
                     <Link
                       href={edu.institutionUrl}
                       target='_blank'
-                      className='text-theme-primary hover:text-blue-600 hover:underline'
+                      className='text-theme-primary hover:text-primary hover:underline'
                     >
                       {edu.institution}
                     </Link>
@@ -134,7 +138,7 @@ const EducationSection: React.FC = () => {
                   />
                   <span
                     onClick={() => toggleDescription(index)}
-                    className='hover:text-blue-600 text-theme-secondary cursor-pointer hover:underline inline-block'
+                    className='hover:text-primary text-theme-secondary cursor-pointer hover:underline inline-block'
                   >
                     {isDescriptionExpanded ? "...less" : "...more"}
                   </span>

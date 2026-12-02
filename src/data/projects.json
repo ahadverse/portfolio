@@ -5,12 +5,13 @@
     "startDate": "Jun 2026",
     "endDate": "Present",
     "associatedWith": "",
-    "associatedImage": "",
+    "associatedImage": "https://www.fatexia.com/favicon.ico",
     "liveLink": "https://www.fatexia.com/",
     "source": "",
     "demoVideoLink": "",
-      "projectAvatar": "/images/projects/fatexia.png",
+    "projectAvatar": "/images/projects/fatexia.png",
     "fullPageScreenshot": "/images/projects/fatexia-fullpage.png",
+    "projectIcon": "/images/projects/icons/fatexia.png",
     "description": "<p>A performance marketing network built on a proprietary in-house tracking stack, connecting advertisers with vetted affiliate traffic across finance, health, sweepstakes, dating, mobile content, and iGaming verticals.</p><ul><li>Engineered the <strong>in-house click and conversion tracker</strong>, including smart links, offer rotation, and deep linking.</li><li>Built a <strong>three-layer fraud detection pipeline</strong> combining datacentre filtration, residential proxy reputation scoring, and click-to-conversion timing analysis into weighted allow, review, and block bands.</li><li>Developed the <strong>Click Explorer</strong> analytics dashboard surfacing geo, device, network, and risk signals with live click, conversion, and payout status.</li><li>Implemented <strong>server-to-server postback infrastructure</strong> with per-offer secrets and IP allow-lists, plus a public API for external affiliate stacks.</li><li>Built the payout engine to recompute commissions from offer rules rather than trusting inbound postbacks, with bank, PayPal, and multi-currency crypto withdrawals.</li><li>Supported CPA, CPL, CPS, CPI, COD, FTD, and RevShare payout models behind a manual affiliate application review workflow.</li></ul>",
     "skills": [
       "TypeScript",
@@ -21,6 +22,61 @@
       "Prisma",
       "Redis",
       "REST APIs",
+      "Docker",
+      "CI/CD"
+    ],
+    "contributorAvatars": [],
+    "githubLink": ""
+  },
+  {
+    "id": 20,
+    "title": "BulkBarta - Android SMS Gateway Platform",
+    "startDate": "2026",
+    "endDate": "Present",
+    "associatedWith": "",
+    "associatedImage": "",
+    "liveLink": "https://bulkbarta.com/",
+    "source": "",
+    "demoVideoLink": "",
+    "projectAvatar": "/images/projects/bulkbarta.png",
+    "fullPageScreenshot": "/images/projects/bulkbarta-fullpage.png",
+    "projectIcon": "/images/projects/icons/bulkbarta.svg",
+    "description": "<p>An SMS gateway that turns an Android phone and its own SIM cards into a business messaging line, letting small businesses and developers send and receive real SMS from a browser or their own software, without a bulk-SMS contract or sender-ID approval. Built for Bangladesh, with Bangla support and local payment rails.</p><ul><li>Built the <strong>web portal</strong> with a chat-style inbox for every conversation, where replies written in the browser go out as SMS from the connected phone.</li><li>Implemented <strong>phone pairing</strong> by QR code or six-digit code, with <strong>dual-SIM</strong> selection per message and alternating SIMs across bulk jobs.</li><li>Developed <strong>bulk SMS jobs</strong> from pasted numbers or CSV uploads, with {{name}} personalisation, safe-paced sending, and pause, resume, and retry controls.</li><li>Engineered a <strong>message queue</strong> so nothing is lost when the phone is offline: messages wait and send in order on reconnect, with live queued, sent, and delivered status per message.</li><li>Built the <strong>developer API and webhooks</strong>, with named, rotatable Bearer API keys stored hashed, and received, sent, delivered, and failed events signed with HMAC-SHA256 and retried with back-off.</li><li>Added <strong>reusable templates and inbound trigger URLs</strong> so a shop, CRM, or form can fire the right SMS with a single call.</li><li>Delivered <strong>Bangla and Unicode</strong> messaging with a live character and SMS-part counter before sending.</li><li>Integrated <strong>SSLCommerz</strong> for card, bKash, Nagad, Rocket, and internet banking payments, plus manual transaction-ID payments, activating plans on confirmed payment.</li><li>Implemented <strong>subscription plans in taka</strong> with a 7-day free trial, monthly and yearly tiers, and visible limits on phones, browsers, and monthly SMS.</li><li>Hardened the platform with salted slow password hashing, secure HTTP-only sessions, a strict Content-Security-Policy, and refusal of private-network webhook addresses.</li></ul>",
+    "skills": [
+      "Kotlin",
+      "Android",
+      "Next.js",
+      "React",
+      "REST APIs",
+      "Webhooks",
+      "SSLCommerz"
+    ],
+    "contributorAvatars": [],
+    "githubLink": ""
+  },
+  {
+    "id": 15,
+    "title": "StoreTunnel - Multi-Tenant E-commerce SaaS",
+    "startDate": "Jan 2026",
+    "endDate": "Mar 2026",
+    "associatedWith": "",
+    "associatedImage": "",
+    "liveLink": "https://storetunnel.com.bd/",
+    "source": "",
+    "demoVideoLink": "",
+    "projectAvatar": "/images/projects/storetunnel.png",
+    "fullPageScreenshot": "/images/projects/storetunnel-fullpage.png",
+    "projectIcon": "/images/projects/icons/storetunnel.png",
+    "description": "<p>A no-code online store builder for Bangladeshi merchants, running many independent storefronts on shared multi-tenant infrastructure with local payment and courier rails built in.</p><ul><li>Built the <strong>multi-tenant architecture</strong> with per-store data isolation, custom domains, and automatic SSL provisioning.</li><li>Developed a <strong>no-code theme engine</strong> allowing merchants to customise colours, logo, and layout without touching code.</li><li>Implemented <strong>inventory management</strong> across products and variants, with stock tracking and low-stock alerts replacing manual spreadsheets.</li><li>Integrated Bangladeshi payment rails including <strong>bKash, Nagad, Rocket, SSLCommerz</strong>, card payments, and cash on delivery.</li><li>Wired in <strong>Pathao, Steadfast, RedX, and Carrybee</strong> courier APIs for automated shipment creation and delivery status synchronisation.</li><li>Built a <strong>COD fraud-screening model</strong> that risk-scores orders and adapts over time to each merchant customer base and courier coverage area.</li><li>Delivered an analytics dashboard and order lifecycle automation across placed, packed, shipped, and delivered states in a bilingual Bangla and English UI.</li></ul>",
+    "skills": [
+      "TypeScript",
+      "Next.js",
+      "Node.js",
+      "Express.js",
+      "PostgreSQL",
+      "Prisma",
+      "Redis",
+      "Multi-Tenancy",
       "Docker",
       "CI/CD"
     ],
@@ -39,6 +95,7 @@
     "demoVideoLink": "",
     "projectAvatar": "/images/projects/biyekoralagbe.png",
     "fullPageScreenshot": "/images/projects/biyekoralagbe-fullpage.png",
+    "projectIcon": "/images/projects/icons/biyekoralagbe.png",
     "description": "<p>A matrimony platform for Bangladeshi families at home and abroad, built around verified profiles, family-led decision making, and strict privacy control. Delivered as three coordinated TypeScript services: a user application, an admin console, and a NestJS API.</p><ul><li>Implemented <strong>location-aware discovery</strong> with distance ranking and filters for age, religion, and profession, backed by an instant compatibility match score.</li><li>Developed <strong>Guardian Mode</strong>, allowing parents and siblings to create and manage profiles on behalf of family members.</li><li>Built <strong>OTP phone verification</strong> and a manual moderation queue in which every profile is reviewed before publication.</li><li>Engineered granular <strong>privacy controls</strong> over photo and contact visibility, plus safe in-app voice calling with no data shared without explicit consent.</li><li>Integrated <strong>bKash and Nagad</strong> wallet payments for the profile-unlock model, and generated downloadable <strong>PDF biodata</strong> proposals.</li><li>Delivered a fully <strong>bilingual Bangla and English</strong> interface serving users across Bangladesh, the UK, the USA, and Canada.</li></ul>",
     "skills": [
       "TypeScript",
@@ -55,34 +112,6 @@
     "githubLink": ""
   },
   {
-    "id": 15,
-    "title": "StoreTunnel - Multi-Tenant E-commerce SaaS",
-    "startDate": "Jan 2026",
-    "endDate": "Mar 2026",
-    "associatedWith": "",
-    "associatedImage": "",
-    "liveLink": "https://storetunnel.com.bd/",
-    "source": "",
-    "demoVideoLink": "",
-      "projectAvatar": "/images/projects/storetunnel.png",
-    "fullPageScreenshot": "/images/projects/storetunnel-fullpage.png",
-    "description": "<p>A no-code online store builder for Bangladeshi merchants, running many independent storefronts on shared multi-tenant infrastructure with local payment and courier rails built in.</p><ul><li>Built the <strong>multi-tenant architecture</strong> with per-store data isolation, custom domains, and automatic SSL provisioning.</li><li>Developed a <strong>no-code theme engine</strong> allowing merchants to customise colours, logo, and layout without touching code.</li><li>Implemented <strong>inventory management</strong> across products and variants, with stock tracking and low-stock alerts replacing manual spreadsheets.</li><li>Integrated Bangladeshi payment rails including <strong>bKash, Nagad, Rocket, SSLCommerz</strong>, card payments, and cash on delivery.</li><li>Wired in <strong>Pathao, Steadfast, RedX, and Carrybee</strong> courier APIs for automated shipment creation and delivery status synchronisation.</li><li>Built a <strong>COD fraud-screening model</strong> that risk-scores orders and adapts over time to each merchant customer base and courier coverage area.</li><li>Delivered an analytics dashboard and order lifecycle automation across placed, packed, shipped, and delivered states in a bilingual Bangla and English UI.</li></ul>",
-    "skills": [
-      "TypeScript",
-      "Next.js",
-      "Node.js",
-      "Express.js",
-      "PostgreSQL",
-      "Prisma",
-      "Redis",
-      "Multi-Tenancy",
-      "Docker",
-      "CI/CD"
-    ],
-    "contributorAvatars": [],
-    "githubLink": ""
-  },
-  {
     "id": 3,
     "title": "Tirematic - Multi-Tenant E-commerce",
     "startDate": "Jan 2025",
@@ -94,6 +123,7 @@
     "demoVideoLink": "",
     "projectAvatar": "/images/projects/autoverse.png",
     "fullPageScreenshot": "/images/projects/tirematic-fullpage.png",
+    "projectIcon": "/images/projects/icons/tirematic.ico",
     "description": "<p>A US tire retail platform running on multi-tenant infrastructure, delivering a fitment-driven storefront, set-based pricing, and an installer network from a codebase shared across independent stores.</p><ul><li>Built a <strong>multi-vendor and affiliate-based</strong> commerce platform, managing the <strong>admin panel and tenant architecture</strong> so catalogue, pricing, and order data stay isolated per storefront.</li><li>Implemented the <strong>vendor and affiliate modules</strong>, including commission tracking and payouts.</li><li>Developed three parallel <strong>tire discovery paths</strong> — search by vehicle model, by tire size, or by brand — against a fitment-aware catalogue.</li><li>Built a <strong>tire matcher</strong> that recommends fitments from driving style, vehicle type, and seasonal road conditions across summer, winter, and all-season ranges.</li><li>Implemented <strong>set-based product cards</strong> carrying full size specifications, live stock status, quantity steppers defaulting to a set of four, and automatic tire-set discount calculation.</li><li>Built the <strong>deals and rebates engine</strong> with per-offer countdown expiry, manufacturer mail-in rebates, clearance pricing, and wheel-and-tire bundle discounts.</li><li>Delivered brand catalogues for Michelin, Goodyear, Bridgestone, and Pirelli alongside category browsing across road and off-road ranges.</li><li>Built the surrounding commerce surfaces: financing, delivery and installation booking, <strong>store locator and installer onboarding</strong>, military discount, returns and warranty, plus a tire size calculator and pressure guide.</li><li>Worked across PostgreSQL data modelling, Redis caching, and Socket.io real-time updates.</li></ul>",
     "skills": [
       "TypeScript",
@@ -122,6 +152,7 @@
     "demoVideoLink": "",
     "projectAvatar": "/images/projects/vibity.png",
     "fullPageScreenshot": "/images/projects/vibity-fullpage.png",
+    "projectIcon": "/images/projects/icons/vibity.png",
     "description": "<p>A Bangla-language programming and technology learning platform for students across Bangladesh and West Bengal, built around teaching concepts rather than memorisation and delivering every lesson in the student's native language.</p><ul><li>Built the <strong>course catalogue and discovery layer</strong> across eight categories — JavaScript, React, Node.js, Next.js, Python, DevOps, CSS and design, and databases — spanning more than twelve published courses.</li><li>Implemented <strong>tiered course pricing in BDT</strong> with regular and discounted bands per course, on a one-time purchase model granting lifetime access rather than a recurring subscription.</li><li>Integrated Bangladeshi payment rails including <strong>bKash, Nagad, and Rocket</strong> alongside Visa and Mastercard card processing.</li><li>Developed <strong>auto-generated verified certificates</strong> issued at full course completion, each carrying a unique verification ID and shareable to LinkedIn.</li><li>Built <strong>lesson progress tracking</strong> with completion percentages, plus a free-preview flow letting students sample a course before buying.</li><li>Implemented per-lesson <strong>comment threads</strong> for course Q&amp;A, backed by a support workflow targeting 24-hour response times.</li><li>Structured the curriculum into beginner, intermediate, and advanced tracks combining recorded video, written notes, and a capstone project closing each course.</li><li>Built the <strong>refund engine</strong> enforcing a seven-day window gated on under 30% content consumption.</li><li>Delivered registration and authentication, newsletter capture, testimonials, FAQ, blog, and help-centre surfaces in a fully <strong>Bangla interface</strong>, responsive across Android and iOS browsers.</li></ul>",
     "skills": [
       "TypeScript",
@@ -148,6 +179,7 @@
     "demoVideoLink": "",
     "projectAvatar": "/images/projects/amani-avatar.png",
     "fullPageScreenshot": "/images/projects/amani-fullpage.png",
+    "projectIcon": "/images/projects/icons/amaniforged.ico",
     "description": "<p>A full eCommerce platform for a Tampa-based custom forged wheel manufacturer, covering a configurable made-to-order storefront and the operational backend behind it.</p><ul><li>Built the complete <strong>eCommerce backend and admin panel</strong>, spanning catalogue, order management, and fulfilment.</li><li>Modelled a catalogue of <strong>in-stock and made-to-order wheels</strong> across the Signature, Signature XL, AXL Concave, wire, off-road, and dually lines, plus custom steering wheels, centre caps, and branded merchandise.</li><li>Implemented the <strong>Wheel Builder</strong> configurator and 3D <strong>Visualizer</strong>, letting customers spec a multi-piece wheel and preview it on their vehicle before ordering.</li><li>Built <strong>vehicle fitment selection</strong> by year, make, model, body type, and sub-model to narrow the catalogue to compatible sizes.</li><li>Integrated a broad payment layer — cards, PayPal, Apple Pay, Google Pay, Amazon Pay, Venmo, and ACH — alongside <strong>financing via Klarna, Affirm, Afterpay, and PayTomorrow</strong> for high-ticket orders.</li><li>Implemented <strong>separate dealer and retail accounts</strong>, with dealer registration, sponsorship applications, and an affiliate programme.</li><li>Integrated <strong>MongoDB</strong> for dynamic product and inventory data, with media hosted on <strong>Amazon S3</strong>.</li><li>Built dynamic transactional email templates and an automated <strong>abandoned-cart recovery</strong> flow, plus blog, FAQ, and support content.</li></ul>",
     "skills": [
       "TypeScript",
@@ -176,14 +208,9 @@
     "demoVideoLink": "",
     "projectAvatar": "/images/projects/dis.png",
     "fullPageScreenshot": "/images/projects/dis-fullpage.png",
+    "projectIcon": "/images/projects/icons/dis.png",
     "description": "<p>The corporate web presence for DIS Private Limited, a digital agency selling website design, development, and marketing on a recurring subscription model rather than one-off project fees.</p><ul><li>Built a responsive multi-page site spanning <strong>About, Services, Portfolio, Pricing, and Blog</strong> on a reusable component-driven layout.</li><li>Implemented <strong>service pages</strong> for web design and development, SEO, digital marketing, social media marketing, lead generation, and team training.</li><li>Built <strong>tiered pricing presentation</strong> across Startup, Business, and eCommerce packages, structured around subscription billing.</li><li>Developed the <strong>portfolio module</strong> presenting delivered client work across eCommerce, hospitality, real estate, healthcare, SaaS, and logistics.</li><li>Implemented the enquiry pipeline, including a <strong>free consultation booking</strong> call-to-action and contact routing across the agency's Australian and US offices.</li><li>Added an FAQ system and a four-stage process section covering discovery, design and development, client review, and launch and maintenance.</li><li>Handled SEO structure, responsive layout, and production deployment and maintenance.</li></ul>",
-    "skills": [
-      "React",
-      "JavaScript",
-      "Tailwind CSS",
-      "Node.js",
-      "Vercel"
-    ],
+    "skills": ["React", "JavaScript", "Tailwind CSS", "Node.js", "Vercel"],
     "contributorAvatars": [],
     "githubLink": ""
   },
@@ -199,14 +226,9 @@
     "demoVideoLink": "",
     "projectAvatar": "/images/projects/cortexsof.png",
     "fullPageScreenshot": "/images/projects/cortexsof-fullpage.png",
+    "projectIcon": "/images/projects/icons/cortexsof.png",
     "description": "<p>The corporate site for CortexSof, a US software development company serving clients internationally, built to present a large services and solutions catalogue without losing navigability.</p><ul><li>Built a deep multi-level information architecture spanning <strong>Services, Solutions, Industries, Company, and Trust &amp; Governance</strong>.</li><li>Structured the service catalogue into <strong>Build, Systems, and Run &amp; Grow</strong> groupings — web, mobile, custom software, AI, and SaaS through CRM and ERP, APIs and integrations, UI/UX, QA, cloud and DevOps, cybersecurity, and support.</li><li>Developed <strong>industry landing pages</strong> for fintech, pharma, telecom, real estate, eCommerce, retail, automotive, education, and startups.</li><li>Built the <strong>case study module</strong> presenting delivered work against measurable outcomes, alongside testimonials, media, and blog sections.</li><li>Implemented <strong>trust and compliance pages</strong> covering ISO 9001 and ISO 27001, CMMI, GDPR, security practice, and partner recognitions.</li><li>Delivered an animated technology-stack showcase and a <strong>global presence map</strong> of the company's key markets.</li><li>Built the lead-capture pipeline around a scheduled-call contact flow, with an FAQ covering pricing, currencies, and post-launch ownership.</li><li>Optimised for <strong>SEO and Core Web Vitals</strong> using server-side rendering.</li></ul>",
-    "skills": [
-      "React",
-      "Next.js",
-      "TypeScript",
-      "Tailwind CSS",
-      "Vercel"
-    ],
+    "skills": ["React", "Next.js", "TypeScript", "Tailwind CSS", "Vercel"],
     "contributorAvatars": [],
     "githubLink": ""
   },
@@ -222,6 +244,7 @@
     "demoVideoLink": "",
     "projectAvatar": "/images/projects/flipog.png",
     "fullPageScreenshot": "/images/projects/flipog-fullpage.png",
+    "projectIcon": "/images/projects/icons/flipog.png",
     "description": "<p>A US-based general merchandise storefront spanning electronics, fashion, home and living, health and beauty, and sports, designed for large-catalogue browsing and conversion.</p><ul><li>Built a <strong>multi-level category system</strong> across five departments and more than twenty subcategories with expandable navigation.</li><li>Implemented <strong>faceted filtering</strong> by brand, price, and customer rating, alongside New Arrivals, Featured, and On Sale merchandising rails.</li><li>Developed cart, <strong>wishlist</strong>, and checkout flows with progressive free-shipping threshold tracking.</li><li>Integrated card, PayPal, Apple Pay, and Google Pay payment options behind a secure checkout.</li><li>Built the promotional layer, covering rotating seasonal campaign banners, sale pricing comparison, and product badging.</li><li>Added customer reviews and ratings plus a newsletter capture flow with a first-order discount incentive.</li></ul>",
     "skills": [
       "TypeScript",
@@ -250,6 +273,7 @@
     "demoVideoLink": "",
     "projectAvatar": "/images/projects/petwago.png",
     "fullPageScreenshot": "/images/projects/petwago-fullpage.png",
+    "projectIcon": "/images/projects/icons/petwago.png",
     "description": "<p>A US pet nutrition and supplies store built around brand-led catalogue browsing, veterinary diet ranges, and a streamlined repeat-purchase experience.</p><ul><li>Built the storefront across dog and cat <strong>food, supplies, and veterinary diet</strong> categories, including dry, wet, and fresh or frozen ranges.</li><li>Implemented <strong>brand-led navigation</strong> and merchandising for Royal Canin, Purina Pro Plan, Blue Buffalo, Merrick, Acana, Nutro, Fromm, and Taste of the Wild.</li><li>Developed category filtering, search, and a bestsellers rail with star ratings and review counts.</li><li>Built cart, account, and checkout flows with <strong>Stripe</strong> payment processing.</li><li>Implemented promotional pricing with sale badges and original versus discounted price comparison.</li><li>Delivered free-shipping threshold logic, returns policy messaging, and customer testimonial sections.</li></ul>",
     "skills": [
       "TypeScript",
@@ -278,6 +302,7 @@
     "demoVideoLink": "",
     "projectAvatar": "/images/projects/adbacklist.png",
     "fullPageScreenshot": "/images/projects/adbacklist-fullpage.png",
+    "projectIcon": "/images/projects/icons/adbacklist.png",
     "description": "<p>A location-based classified ads network for the US market, positioned as a free alternative to Craigslist for local buying, selling, and renting.</p><ul><li>Built <strong>city-scoped browsing</strong> with SEO-friendly dynamic routes generated across every location and category combination.</li><li>Developed the ad posting flow covering housing, vehicles, items for sale, services, jobs, and personals.</li><li>Implemented user accounts, listing management, and a <strong>moderation workflow</strong> for submitted ads.</li><li>Built search and category filtering across a high-volume listing index.</li><li>Added an editorial blog section to support organic search acquisition and long-tail traffic.</li></ul>",
     "skills": [
       "Next.js",
@@ -292,7 +317,6 @@
     "contributorAvatars": [],
     "githubLink": ""
   },
- 
 
   {
     "id": 6,
@@ -307,15 +331,8 @@
     "projectAvatar": "/images/projects/dnilam.png",
     "fullPageScreenshot": "/images/projects/dnilam-fullpage.png",
     "description": "<p>A Bangla-first online marketplace built for the Bangladeshi market, pairing an agriculture and aquaculture supply catalogue with everyday fashion, cosmetics, and electronics under one multi-vendor storefront.</p><ul><li>Built the <strong>multi-vendor marketplace</strong> with a <em>Become a Seller</em> onboarding flow, letting independent merchants list and manage their own catalogue within a shared storefront.</li><li>Developed a <strong>Bangla-first category system</strong> spanning fish feed, fish medicine, aquarium and aquaculture equipment, agriculture supplies, t-shirts, wall canvas, and general merchandise, behind a Bangla and English language toggle.</li><li>Implemented the <strong>discount and offers engine</strong> — per-product percentage badges, original versus sale price comparison, and a rotating <em>সেরা অফার</em> best-offers carousel.</li><li>Built a <strong>personalised recommendation rail</strong> over a paginated multi-page catalogue, alongside search, category browsing, cart, and <strong>wishlist</strong> flows.</li><li>Integrated Bangladeshi payment rails including <strong>bKash, Nagad, and cash on delivery</strong>, plus a member discount tier for registered buyers.</li><li>Delivered the trust and conversion layer covering on-time delivery guarantees, 24/7 support, and promotional hero and banner campaign slots.</li><li>Built the surrounding content surfaces — About, Mission &amp; Vision, Career, Management, photo and video gallery, and blog — and handled deployment and production maintenance.</li></ul>",
-    "skills": [
-      "React",
-      "Next.js",
-      "JavaScript",
-      "Tailwind CSS",
-      "Node.js"
-    ],
+    "skills": ["React", "Next.js", "JavaScript", "Tailwind CSS", "Node.js"],
     "contributorAvatars": [],
     "githubLink": ""
   }
-
 ]

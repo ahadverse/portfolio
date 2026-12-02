@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import skillsDataRaw from "../../../data/skills-new.json";
 import Link from "next/link";
 import { FaArrowRight } from "react-icons/fa";
+import SkillItem from "@/components/shared/SkillItem";
 
 // --- Updated Type Definitions to match the new JSON structure ---
 interface Skill {
@@ -24,23 +25,20 @@ const SkillsSection: React.FC = () => {
 
   const renderCategory = (cat: SkillCategory, index: number) => {
     return (
-      <div key={index} className='py-6 border-b border-theme last:border-0'>
+      <div
+        key={index}
+        data-reveal
+        className='py-6 border-b border-theme last:border-0'
+      >
         {/* Category Name (e.g., Programming Languages) */}
         <h3 className='text-[13px] font-bold text-theme-primary mb-4 tracking-tight uppercase text-md'>
           {cat.category}
         </h3>
 
-        <ul className='space-y-4 ml-4'>
+        <ul className='space-y-3'>
           {/* Mapping over the nested skills array */}
           {cat.skills?.map((item, i) => (
-            <li
-              key={i}
-              className='list-disc list-outside text-sm text-theme-primary leading-relaxed'
-            >
-              <span className='font-semibold'>{item.name}</span>
-              <span className='mx-2 text-theme-secondary'>—</span>
-              <span className='text-theme-secondary'>{item.desc}</span>
-            </li>
+            <SkillItem key={i} name={item.name} desc={item.desc} />
           ))}
         </ul>
       </div>
@@ -50,6 +48,7 @@ const SkillsSection: React.FC = () => {
   return (
     <div
       id='skills'
+      data-reveal
       className='bg-theme mt-7 border scroll-mt-20 border-theme rounded-lg shadow-sm '
     >
       <div className='p-6'>

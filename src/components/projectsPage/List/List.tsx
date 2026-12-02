@@ -10,6 +10,7 @@ import { FaGithub } from "react-icons/fa";
 import Link from "next/link";
 import SkillsModal from "@/components/modals/SkillsModal";
 import { IoDiamondOutline } from "react-icons/io5";
+import ProjectIcon from "@/components/shared/ProjectIcon";
 
 interface ContributorEntity {
   avatar: string;
@@ -30,6 +31,7 @@ interface ProjectEntry {
   liveLink: string;
   demoVideoLink: string;
   projectAvatar: string;
+  projectIcon?: string;
   fullPageScreenshot: string;
   githubLink: string;
   skills: string[];
@@ -53,6 +55,7 @@ const ProjectsSection: React.FC = () => {
     return (
       <div
         key={entry.id}
+        data-reveal
         className='flex group hover:border-theme-secondary flex-col bg-theme border border-theme rounded-xl md:p-5 p-3 hover:shadow-lg transition-shadow duration-300 h-full'
       >
         <Link
@@ -72,9 +75,10 @@ const ProjectsSection: React.FC = () => {
           <Link
             href={`projects/${entry.id}`}
             target='_blank'
-            className='hover:text-theme-primary hover:underline'
+            className='flex items-center gap-2.5 hover:text-theme-primary hover:underline'
           >
-            <h3 className='text-base  hover:underline hover:text-blue-600 font-bold line-clamp-1 text-theme-primary'>
+            <ProjectIcon src={entry.projectIcon} title={entry.title} />
+            <h3 className='min-w-0 text-base  hover:underline hover:text-primary font-bold line-clamp-1 text-theme-primary'>
               {entry.title}
             </h3>
           </Link>

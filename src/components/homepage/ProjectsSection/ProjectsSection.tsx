@@ -10,6 +10,7 @@ import Link from "next/link";
 import VideoModal from "@/components/modals/VideoModal";
 import { FaArrowRight, FaGithub } from "react-icons/fa";
 import { IoDiamondOutline } from "react-icons/io5";
+import ProjectIcon from "@/components/shared/ProjectIcon";
 
 interface ContributorEntity {
   avatar: string;
@@ -30,6 +31,7 @@ interface ProjectEntry {
   liveLink: string;
   demoVideoLink: string;
   projectAvatar: string;
+  projectIcon?: string;
   fullPageScreenshot: string;
   githubLink: string;
   skills: string[];
@@ -55,11 +57,15 @@ const ProjectsSection: React.FC = () => {
     return (
       <div
         key={entry.id}
+        data-reveal
         className='pb-8 pt-4 border-t border-theme last:border-b-0 last:mb-0'
       >
-        <h3 className='text-base font-semibold text-theme-primary leading-snug'>
-          {entry.title}
-        </h3>
+        <div className='flex items-center gap-2.5'>
+          <ProjectIcon src={entry.projectIcon} title={entry.title} />
+          <h3 className='text-base font-semibold text-theme-primary leading-snug'>
+            {entry.title}
+          </h3>
+        </div>
 
         <div className='flex flex-col sm:flex-row  sm:items-center sm:gap-5 gap-3 my-2'>
           <p className='text-sm text-theme-secondary mt-0.5'>
@@ -76,7 +82,7 @@ const ProjectsSection: React.FC = () => {
               <Link
                 href={entry.liveLink}
                 target='_blank'
-                className='flex items-center gap-1 border px-3 rounded-full hover:bg-[#262956] hover:text-white hover:border-white text-xs py-1 cursor-pointer'
+                className='flex items-center gap-1 border px-3 rounded-full hover:bg-theme-primary hover:text-white hover:border-white text-xs py-1 cursor-pointer'
               >
                 <TbWorld />
 
@@ -87,7 +93,7 @@ const ProjectsSection: React.FC = () => {
               <Link
                 href={entry.githubLink}
                 target='_blank'
-                className='flex items-center gap-1 border px-3 rounded-full hover:bg-[#262956] hover:text-white hover:border-white text-xs py-1 cursor-pointer'
+                className='flex items-center gap-1 border px-3 rounded-full hover:bg-theme-primary hover:text-white hover:border-white text-xs py-1 cursor-pointer'
               >
                 <FaGithub />
 
@@ -131,7 +137,7 @@ const ProjectsSection: React.FC = () => {
             dangerouslySetInnerHTML={{ __html: entry.description }}
           />
           <span
-            className='hover:text-blue-600 text-sm text-theme-secondary cursor-pointer hover:underline inline-block'
+            className='hover:text-primary text-sm text-theme-secondary cursor-pointer hover:underline inline-block'
             onClick={() =>
               setShowMoreDescription(isDescriptionExpanded ? null : entry.id)
             }
@@ -197,6 +203,7 @@ const ProjectsSection: React.FC = () => {
   return (
     <div
       id='projects'
+      data-reveal
       className='border  scroll-mt-20 mt-7 border-theme rounded-lg shadow-sm bg-theme'
     >
       <div className=' p-4 md:p-6 space-y-4  relative'>

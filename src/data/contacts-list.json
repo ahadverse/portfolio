@@ -32,14 +32,6 @@
     "icon": "FaWhatsapp"
   },
   {
-    "type": "skype",
-    "title": "Skype",
-    "subtitle": "Ahad Hossain",
-    "link": "https://join.skype.com/invite/wmUTlD4WXTgH",
-    "iconClass": "text-white bg-sky-500",
-    "icon": "FaSkype"
-  },
-  {
     "type": "email",
     "title": "Email",
     "subtitle": "ahad.devops@gmail.com",

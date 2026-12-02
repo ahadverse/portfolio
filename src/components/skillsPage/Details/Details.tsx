@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 // Ensure this path exactly matches your file location
 import skillsDataRaw from "../../../data/skills-new.json";
+import SkillItem from "@/components/shared/SkillItem";
 
 interface Skill {
   name: string;
@@ -33,16 +34,9 @@ const SkillsSectionDetails: React.FC = () => {
               {cat.category}
             </h3>
 
-            <ul className='space-y-4 ml-5'>
+            <ul className='space-y-3'>
               {cat?.skills?.map((item, i) => (
-                <li
-                  key={i}
-                  className='list-disc list-outside text-theme-primary text-sm leading-relaxed'
-                >
-                  <span className='font-semibold'>{item.name}</span>
-                  <span className='mx-2'>—</span>
-                  <span className='text-theme-secondary'>{item.desc}</span>
-                </li>
+                <SkillItem key={i} name={item.name} desc={item.desc} />
               ))}
             </ul>
           </div>

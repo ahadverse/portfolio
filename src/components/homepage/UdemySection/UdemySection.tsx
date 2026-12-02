@@ -55,7 +55,7 @@ const CourseCard: React.FC<CourseCardProps> = ({ course }) => {
           <Link
             href={course.courseLink}
             target='_blank'
-            className='text-sm text-theme-primary hover:text-blue-600 hover:underline line-clamp-2 font-medium leading-snug'
+            className='text-sm text-theme-primary hover:text-primary hover:underline line-clamp-2 font-medium leading-snug'
           >
             {course.description}
           </Link>
@@ -141,7 +141,7 @@ const CommentCard: React.FC<CommentCardProps> = ({ comment }) => {
         {comment.commentedPost ? (
           <a
             href={comment.commentedPost}
-            className='text-sm text-theme-primary hover:text-blue-600 truncate hover:underline cursor-pointer block'
+            className='text-sm text-theme-primary hover:text-primary truncate hover:underline cursor-pointer block'
           >
             {comment.originalPostTitle}
           </a>

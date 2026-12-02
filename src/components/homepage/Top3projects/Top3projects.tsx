@@ -10,6 +10,7 @@ import Link from "next/link";
 import VideoModal from "@/components/modals/VideoModal";
 import { FaGithub } from "react-icons/fa";
 import { IoDiamondOutline } from "react-icons/io5";
+import ProjectIcon from "@/components/shared/ProjectIcon";
 
 // --- Types ---
 interface ContributorEntity {
@@ -30,6 +31,7 @@ interface ProjectEntry {
   description: string;
   liveLink: string;
   demoVideoLink: string;
+  projectIcon?: string;
   githubLink?: string;
   skills: string[];
   contributorAvatars: ContributorEntity[];
@@ -41,11 +43,12 @@ const Top3ProjectsSection: React.FC = () => {
   return (
     <div
       id='projects'
+      data-reveal
       className='bg-theme mt-7 scroll-mt-20 border border-theme rounded-lg shadow-sm sticky top-16'
     >
       {/* 1. Unified Header (Same as Language Section) */}
       <div className='p-5 flex items-center border-b border-theme'>
-        <div className='w-1 h-8 bg-[#262956] mr-4 rounded-full hidden sm:block'></div>
+        <div className='w-1 h-8 bg-theme-primary mr-4 rounded-full hidden sm:block'></div>
         <h2 className='text-xl font-semibold text-theme-primary'>
           Top 3 Projects
         </h2>
@@ -66,9 +69,12 @@ const Top3ProjectsSection: React.FC = () => {
               className={`flex flex-col py-6 ${index === 0 ? "pt-0" : ""}`}
             >
               {/* Project Title */}
-              <h3 className='text-base font-semibold text-theme-primary leading-snug'>
-                {entry.title}
-              </h3>
+              <div className='flex items-center gap-2.5'>
+                <ProjectIcon src={entry.projectIcon} title={entry.title} />
+                <h3 className='text-base font-semibold text-theme-primary leading-snug'>
+                  {entry.title}
+                </h3>
+              </div>
 
               {/* Date & Links Row */}
               <div className='flex flex-wrap items-center gap-4 my-2'>

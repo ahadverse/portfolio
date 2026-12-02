@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --primary: #262956;
+  --primary: #0a66c2;
   --foreground: #171717;
   --background: #ffffff;
   --background-secondary: #f9f9f9;
@@ -11,7 +11,7 @@
 }
 
 .dark {
-  --primary: #262956;
+  --primary: #0a66c2;
   --foreground: #ededed;
   --background: #0a0a0a;
   --background-secondary: #1a1a1a;
@@ -66,6 +66,9 @@
   .hover\:text-theme-primary:hover {
     color: var(--text-primary);
   }
+  .hover\:text-primary:hover {
+    color: var(--primary);
+  }
   .hover\:text-theme-secondary:hover {
     color: var(--text-secondary);
   }
@@ -82,5 +85,67 @@
 
 html {
   scroll-behavior: smooth;
+  /* The page colour lives on <html> (not <body>) so the fixed canvas in
+     BackgroundEffects can sit between it and the page content. */
+  background-color: var(--background);
   /* color: #000; */
+}
+
+/* Skill icons (SkillItem): brand colour from --glyph, with a lighter variant
+   (--glyph-dark) on the dark theme. No --glyph means follow the text colour. */
+.skill-glyph {
+  color: var(--glyph, currentColor);
+}
+.dark .skill-glyph {
+  color: var(--glyph-dark, var(--glyph, currentColor));
+}
+
+/* Project logos (ProjectIcon) are transparent, so dark ones would vanish on the
+   dark theme. A thin light outline keeps every logo readable there. */
+.dark .project-icon {
+  filter: drop-shadow(0 0 0.6px rgba(255, 255, 255, 0.95))
+    drop-shadow(0 0 1.5px rgba(255, 255, 255, 0.4));
+}
+
+/* Theme switch (TailwindThemeProvider): the new theme is revealed as a circle
+   growing from the toggle button. Turn off the browser's default cross-fade so
+   only that clip-path animation is visible. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* Header on scroll (Header / HeaderFrost): once the page has moved the header
+   turns into frosted glass, so content passes visibly beneath it. Where
+   color-mix or backdrop-filter is missing the solid bg-theme stays. */
+.site-header {
+  transition: box-shadow 0.3s ease;
+}
+.site-header[data-scrolled] {
+  background-color: color-mix(in srgb, var(--background) 78%, transparent);
+  -webkit-backdrop-filter: blur(12px) saturate(1.5);
+  backdrop-filter: blur(12px) saturate(1.5);
+  box-shadow: 0 8px 24px -14px rgba(0, 0, 0, 0.45);
+}
+
+/* Scroll reveal (ScrollReveal): [data-reveal] elements start hidden and fade in
+   when they scroll into view. Only applies when scripts run (otherwise nothing
+   would ever reveal them) and motion is welcome. The animation only has a
+   starting keyframe and fills backwards, so afterwards the element is back to
+   its normal styles, with no leftover transform or stacking context. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-reveal]:not([data-revealed]) {
+    opacity: 0;
+  }
+  [data-reveal][data-revealed] {
+    animation: reveal-up 0.8s cubic-bezier(0.22, 1, 0.36, 1)
+      var(--reveal-delay, 0ms) backwards;
+  }
+}
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
 }

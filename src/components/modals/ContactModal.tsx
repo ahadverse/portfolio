@@ -1,8 +1,6 @@
 "use client";
 
 import * as React from "react";
-import Box from "@mui/material/Box";
-import Modal from "@mui/material/Modal";
 import IconButton from "@mui/material/IconButton";
 import TextField from "@mui/material/TextField";
 import Button from "@mui/material/Button";
@@ -11,12 +9,9 @@ import { FaEnvelopeOpenText } from "react-icons/fa";
 import { IoIosSend } from "react-icons/io";
 import { LuLoaderCircle } from "react-icons/lu";
 import { toast } from "react-toastify";
+import AnimatedModal from "./AnimatedModal";
 
 const style = {
-  position: "absolute",
-  top: "50%",
-  left: "50%",
-  transform: "translate(-50%, -50%)",
   bgcolor: "var(--background)",
   boxShadow: 24,
   p: 4,
@@ -78,95 +73,93 @@ export default function ContactModal() {
       </button>
 
       {/* Modal */}
-      <Modal open={open} onClose={() => setOpen(false)}>
-        <Box sx={style}>
-          <IconButton
-            onClick={() => setOpen(false)}
+      <AnimatedModal open={open} onClose={() => setOpen(false)} sx={style}>
+        <IconButton
+          onClick={() => setOpen(false)}
+          size='small'
+          sx={{
+            position: "absolute",
+            top: 8,
+            right: 8,
+            color: "var(--text-primary)",
+          }}
+        >
+          <RxCross2 />
+        </IconButton>
+
+        <h3 className='text-lg font-semibold mb-4 text-theme-primary'>
+          Get in touch
+        </h3>
+
+        <form onSubmit={handleSubmit} className='space-y-3'>
+          <TextField
+            name='name'
+            label='Name'
             size='small'
+            fullWidth
+            required
             sx={{
-              position: "absolute",
-              top: 8,
-              right: 8,
-              color: "var(--text-primary)",
+              "& .MuiInputLabel-root": { color: "var(--text-secondary)" },
+              "& .MuiOutlinedInput-root": {
+                color: "var(--text-primary)",
+                "& fieldset": { borderColor: "var(--border)" },
+                "&:hover fieldset": { borderColor: "var(--text-secondary)" },
+              },
             }}
+          />
+
+          <TextField
+            name='email'
+            label='Email'
+            type='email'
+            size='small'
+            fullWidth
+            required
+            sx={{
+              mt: 3,
+              "& .MuiInputLabel-root": { color: "var(--text-secondary)" },
+              "& .MuiOutlinedInput-root": {
+                color: "var(--text-primary)",
+                "& fieldset": { borderColor: "var(--border)" },
+                "&:hover fieldset": { borderColor: "var(--text-secondary)" },
+              },
+            }}
+          />
+
+          <TextField
+            name='message'
+            label='Message'
+            size='small'
+            fullWidth
+            required
+            multiline
+            minRows={5}
+            value={message}
+            onChange={(e) => setMessage(e.target.value)}
+            sx={{
+              mt: 3,
+              "& .MuiInputLabel-root": { color: "var(--text-secondary)" },
+              "& .MuiOutlinedInput-root": {
+                color: "var(--text-primary)",
+                "& fieldset": { borderColor: "var(--border)" },
+                "&:hover fieldset": { borderColor: "var(--text-secondary)" },
+              },
+            }}
+          />
+
+          <button
+            type='submit'
+            className='bg-primary text-white cursor-pointer w-full mt-5 py-2 rounded-full hover:opacity-90 transition-colors border border-theme'
+            disabled={loading}
           >
-            <RxCross2 />
-          </IconButton>
-
-          <h3 className='text-lg font-semibold mb-4 text-theme-primary'>
-            Get in touch
-          </h3>
-
-          <form onSubmit={handleSubmit} className='space-y-3'>
-            <TextField
-              name='name'
-              label='Name'
-              size='small'
-              fullWidth
-              required
-              sx={{
-                "& .MuiInputLabel-root": { color: "var(--text-secondary)" },
-                "& .MuiOutlinedInput-root": {
-                  color: "var(--text-primary)",
-                  "& fieldset": { borderColor: "var(--border)" },
-                  "&:hover fieldset": { borderColor: "var(--text-secondary)" },
-                },
-              }}
-            />
-
-            <TextField
-              name='email'
-              label='Email'
-              type='email'
-              size='small'
-              fullWidth
-              required
-              sx={{
-                mt: 3,
-                "& .MuiInputLabel-root": { color: "var(--text-secondary)" },
-                "& .MuiOutlinedInput-root": {
-                  color: "var(--text-primary)",
-                  "& fieldset": { borderColor: "var(--border)" },
-                  "&:hover fieldset": { borderColor: "var(--text-secondary)" },
-                },
-              }}
-            />
-
-            <TextField
-              name='message'
-              label='Message'
-              size='small'
-              fullWidth
-              required
-              multiline
-              minRows={5}
-              value={message}
-              onChange={(e) => setMessage(e.target.value)}
-              sx={{
-                mt: 3,
-                "& .MuiInputLabel-root": { color: "var(--text-secondary)" },
-                "& .MuiOutlinedInput-root": {
-                  color: "var(--text-primary)",
-                  "& fieldset": { borderColor: "var(--border)" },
-                  "&:hover fieldset": { borderColor: "var(--text-secondary)" },
-                },
-              }}
-            />
-
-            <button
-              type='submit'
-              className='bg-primary text-white cursor-pointer w-full mt-5 py-2 rounded-full hover:opacity-90 transition-colors border border-theme'
-              disabled={loading}
-            >
-              {loading ? (
-                <LuLoaderCircle className='m-auto text-2xl animate-spin' />
-              ) : (
-                "Send Message"
-              )}
-            </button>
-          </form>
-        </Box>
-      </Modal>
+            {loading ? (
+              <LuLoaderCircle className='m-auto text-2xl animate-spin' />
+            ) : (
+              "Send Message"
+            )}
+          </button>
+        </form>
+      </AnimatedModal>
     </>
   );
 }

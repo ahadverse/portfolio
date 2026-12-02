@@ -1,12 +1,22 @@
 "use client";
 
 import React, { createContext, useContext, useEffect, useState } from "react";
+import { flushSync } from "react-dom";
 
 type Theme = "light" | "dark";
 
+/** How long the circular reveal takes, in ms. */
+const REVEAL_MS = 700;
+
 interface ThemeContextType {
   theme: Theme;
-  toggleTheme: () => void;
+  /**
+   * Switch theme. Pass the element that was clicked and the new theme is
+   * revealed as a circle growing out of it (View Transitions API); without it,
+   * or where that is unsupported, the switch is instant. The circle is the
+   * chosen design: star, sun and moon shapes were tried and rejected.
+   */
+  toggleTheme: (origin?: HTMLElement | null) => void;
 }
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
@@ -54,12 +64,57 @@ export const TailwindThemeProvider: React.FC<TailwindThemeProviderProps> = ({
 
   // Only an explicit toggle is persisted. Writing on mount would let a value
   // derived from the system preference overwrite a real user choice.
-  const toggleTheme = () => {
-    setTheme((prevTheme) => {
-      const nextTheme = prevTheme === "light" ? "dark" : "light";
-      localStorage.setItem("theme", nextTheme);
-      return nextTheme;
-    });
+  const toggleTheme = (origin?: HTMLElement | null) => {
+    const nextTheme: Theme = theme === "light" ? "dark" : "light";
+    const root = document.documentElement;
+    localStorage.setItem("theme", nextTheme);
+
+    // Commit the new theme to the DOM synchronously: a view transition takes
+    // its "after" snapshot as soon as this callback returns.
+    const apply = () => {
+      flushSync(() => setTheme(nextTheme));
+      root.classList.remove("light", "dark");
+      root.classList.add(nextTheme);
+    };
+
+    const canAnimate =
+      !!origin &&
+      typeof document.startViewTransition === "function" &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (!canAnimate) {
+      apply();
+      return;
+    }
+
+    // Circle centred on the button, big enough to reach the farthest corner.
+    const rect = origin.getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+    const radius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y)
+    );
+
+    document
+      .startViewTransition(apply)
+      .ready.then(() => {
+        root.animate(
+          {
+            clipPath: [
+              `circle(0px at ${x}px ${y}px)`,
+              `circle(${radius}px at ${x}px ${y}px)`,
+            ],
+          },
+          {
+            duration: REVEAL_MS,
+            easing: "ease-in-out",
+            pseudoElement: "::view-transition-new(root)",
+          }
+        );
+      })
+      // A newer toggle can skip this transition; the theme is applied either way.
+      .catch(() => {});
   };
 
   // Always provide context, but use mounted state to prevent hydration issues

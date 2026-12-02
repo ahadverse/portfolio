@@ -59,7 +59,7 @@ const CommentCard: React.FC<CommentCardProps> = ({ comment }) => {
         {comment.videolink ? (
           <a
             href={comment.videolink}
-            className='text-sm text-theme-primary hover:text-blue-600 truncate hover:underline block'
+            className='text-sm text-theme-primary hover:text-primary truncate hover:underline block'
           >
             {comment.originalPostTitle}
           </a>
@@ -71,10 +71,10 @@ const CommentCard: React.FC<CommentCardProps> = ({ comment }) => {
       </div>
 
       {/* <div className='flex justify-around items-center pt-2 text-gray-600 border-t pt-4'>
-        <button className='flex items-center space-x-1 hover:text-blue-600 text-xs'>
+        <button className='flex items-center space-x-1 hover:text-primary text-xs'>
           <FaThumbsUp className='w-4 h-4' /> <span>Like</span>
         </button>
-        <button className='flex items-center space-x-1 hover:text-blue-600 text-xs'>
+        <button className='flex items-center space-x-1 hover:text-primary text-xs'>
           <FaCommentDots className='w-4 h-4' /> <span>Reply</span>
         </button>
       </div> */}
@@ -133,7 +133,7 @@ const YoutubeCard: React.FC<YoutubeCardProps> = ({ post }) => {
               className={`w-full h-38 bg-cover bg-center relative flex items-center justify-center`}
               style={{
                 backgroundImage: `url(${thumbnailUrl})`,
-                backgroundColor: isVideo ? "transparent" : "#20205b",
+                backgroundColor: isVideo ? "transparent" : "var(--primary)",
               }}
             >
               {isVideo && (
@@ -156,37 +156,37 @@ const YoutubeCard: React.FC<YoutubeCardProps> = ({ post }) => {
 
         {/* <div className='flex justify-between items-center'>
           <div className='flex justify-around flex-grow pt-0 text-gray-600'>
-            <button className='flex items-center space-x-1 hover:text-blue-600'>
+            <button className='flex items-center space-x-1 hover:text-primary'>
               <div className='text-xs text-gray-600 flex items-center space-x-1 pb-1'>
                 <IoPlayCircleOutline
                   className={`w-4 h-4 ${
-                    post.views > 0 ? "text-blue-600" : "text-gray-600"
+                    post.views > 0 ? "text-primary" : "text-gray-600"
                   }`}
                 />
                 <span>{post.views}</span>
               </div>
             </button>
-            <button className='flex items-center space-x-1 hover:text-blue-600'>
+            <button className='flex items-center space-x-1 hover:text-primary'>
               <div className='text-xs text-gray-600 flex items-center space-x-1 pb-1'>
                 <FaThumbsUp
                   className={`w-3 h-3 ${
-                    post.likes > 0 ? "text-blue-600" : "text-gray-600"
+                    post.likes > 0 ? "text-primary" : "text-gray-600"
                   }`}
                 />
                 <span>{post.likes}</span>
               </div>
             </button>
-            <button className='flex items-center space-x-1 hover:text-blue-600'>
+            <button className='flex items-center space-x-1 hover:text-primary'>
               <div className='text-xs text-gray-600 flex items-center space-x-1 pb-1'>
                 <MdInsertComment
                   className={`w-4 h-4 ${
-                    post.commentsCount > 0 ? "text-blue-600" : "text-gray-600"
+                    post.commentsCount > 0 ? "text-primary" : "text-gray-600"
                   }`}
                 />
                 <span>{post.commentsCount}</span>
               </div>
             </button>
-            <button className='flex items-center space-x-1 hover:text-blue-600'>
+            <button className='flex items-center space-x-1 hover:text-primary'>
               <FaPaperPlane className='w-4 h-4' />
             </button>
           </div>

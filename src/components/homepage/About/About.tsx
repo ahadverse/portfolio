@@ -35,7 +35,10 @@ const AboutSection: React.FC = () => {
   const previewText = getPreviewText(data.fullAboutHTML, data.previewLength);
 
   return (
-    <div className='bg-theme mt-7 border border-theme rounded-lg shadow-sm p-6 space-y-4'>
+    <div
+      data-reveal
+      className='bg-theme mt-7 border border-theme rounded-lg shadow-sm p-6 space-y-4'
+    >
       <h2 className='text-xl font-semibold text-theme-primary'>
         {data.sectionTitle}
       </h2>
@@ -57,7 +60,7 @@ const AboutSection: React.FC = () => {
 
         <span
           onClick={() => setIsExpanded(!isExpanded)}
-          className=' hover:text-blue-600 text-theme-secondary cursor-pointer hover:underline mt-2 inline-block'
+          className=' hover:text-primary text-theme-secondary cursor-pointer hover:underline mt-2 inline-block'
         >
           {isExpanded ? "see less" : "see more"}
         </span>
